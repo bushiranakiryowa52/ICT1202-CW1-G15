@@ -1,0 +1,27 @@
+MULUGI ISMAIL (GitHub user.name: mulk577) - VU-BSF-2607-4384-DAY
+Group 15 | Case 15, Version C: Power, Water and Solar Bills
+
+Decision 1: Storing all numbers and money as int only
+We chose: int for units, rates, charges, saving, and total bill.
+We also considered: float or double for money.
+Why: Units and UGX are whole numbers with no cents. int keeps calculations exact (no rounding errors) and matches scanf("%d", &units).
+
+Decision 2: Storing rates and limits as named constants
+We chose: constants for LIFELINE_LIMIT=15, LIFELINE_RATE=250, STANDARD_RATE=750, MIN_UNITS=0, MAX_UNITS=2000, WARNING_LIMIT=100.
+We also considered: hardcoding numbers in formulas or using normal variables.
+Why: Fixed pricing rules do not change during the run. Constants prevent accidental edits, make code readable, and allow easy updates in one place.
+
+Decision 3: Splitting units with one if / else
+We chose: if units <= 15, lifeline_units = units, standard_units = 0; else lifeline_units = 15, standard_units = units - 15.
+We also considered: a loop to count unit by unit, or two separate if statements.
+Why: One if / else is simpler and faster. It clearly marks the boundary (15 lifeline, 16 standard) and ensures units are never counted twice.
+
+Decision 4: Rejecting impossible input with a scanf check
+We chose: if (scanf("%d", &units) != 1 || units < 0 || units > 2000)
+We also considered: scanf alone with only a range check.
+Why: scanf(...) != 1 catches non-numbers (like letters), while the range check catches values below 0 or above 2000. It prints a message naming "Units used" and stops without printing a slip.
+
+Decision 5: Adding two client-valued extensions
+We chose: 1) Lifeline saving = lifeline_units * 500; 2) Warning if units > 100 (exactly 100 does not warn).
+We also considered: a plain slip, or adding a receipt number instead.
+Why: Saving shows the tenant the benefit of the cheap first 15 units; the warning alerts the landlord to high usage. Both add value without changing required bill totals.
