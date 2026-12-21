@@ -1,0 +1,119 @@
+MULUNGI ISMAIL (GitHub username: mulk577) - VU-BSF-2607-4384-DAY
+Role: Problem Analyst - IPO + Design Decisions
+
+Group 15 | Case 15, Version C: Power, Water and Solar Bills
+Case Rule: Lifeline block - first 15 units at a low rate, remaining units at standard rate
+Client: A landlord who bills tenants
+
+========================================
+DESCRIPTION (REAL-WORLD PROCESS)
+========================================
+1. A tenant consumes electricity during the month (billing period).
+   The electricity meter records the total units already used (kWh).
+2. The landlord (or attendant) wants to calculate how much the tenant
+   must pay for those consumed units.
+3. The attendant opens the Electricity Bill Calculator program.
+4. The program displays the header (program name, landlord business name,
+   Group 15).
+5. The attendant enters the number of units already used (kWh) from the meter.
+6. The program checks whether the entered units are valid (0 to 2,000 kWh).
+   If invalid (below 0 or above 2,000), it prints a helpful rejection message
+   naming the wrong input and ends without printing a slip.
+7. If valid, the program splits the units into two blocks:
+   - Lifeline block (first 15 units): charged at 250 UGX per unit.
+   - Standard block (units above 15): charged at 750 UGX per unit.
+8. The program calculates the lifeline charge, standard charge, and total bill.
+9. It also calculates the lifeline saving (group extension) and checks if usage
+   is over 100 units to show a warning (group extension).
+10. The program prints a clear slip showing each charge, total bill in UGX,
+    lifeline saving, and warning if applicable.
+
+========================================
+1. INPUT-PROCESS-OUTPUT (IPO) BREAKDOWN
+========================================
+
+INPUT:
+- units: Electricity units already used/consumed by the tenant during the
+  month (kWh), read from the meter.
+  Type: Whole number
+  Valid range: 0 to 2,000 kWh (anything outside this range is impossible input)
+
+----------------------------------------
+PROCESSING (Rules and Formulas):
+----------------------------------------
+Rates and Limits (Named Constants):
+- LIFELINE_LIMIT = 15 units
+- LIFELINE_RATE  = 250 UGX per unit
+- STANDARD_RATE  = 750 UGX per unit
+- MIN_UNITS      = 0
+- MAX_UNITS      = 2000
+- WARNING_LIMIT  = 100 units (group extension)
+
+Formulas / Rules:
+1. Input validation rule:
+   Valid input is 0 <= units <= 2000.
+   Invalid input is units < 0 or units > 2000 (show rejection message naming
+   the wrong input; no slip is printed).
+
+2. Splitting units:
+   Lifeline units = units (when units <= 15); otherwise 15.
+   Standard units = 0 (when units <= 15); otherwise (units - 15).
+
+3. Charges:
+   Lifeline charge = Lifeline units * 250
+   Standard charge = Standard units * 750
+   Total bill      = Lifeline charge + Standard charge
+
+4. Lifeline saving (Extension 1):
+   Lifeline saving = Lifeline units * (750 - 250)
+                   = Lifeline units * 500
+
+5. High usage warning (Extension 2):
+   When units > 100, warning message is shown:
+   "Warning: High usage over 100 units"
+
+----------------------------------------
+OUTPUT:
+----------------------------------------
+For valid input, the printed slip shows:
+- Lifeline units
+- Lifeline charge (UGX)
+- Standard units
+- Standard charge (UGX)
+- Total bill (UGX)
+- Lifeline saving (UGX) [group extension]
+- Warning message if units > 100 [group extension]
+
+For invalid input:
+- Helpful rejection message naming the wrong input ("Units used") and valid
+  range 0 to 2,000 kWh. No slip is printed.
+
+----------------------------------------
+Example Calculation (Row 4 - MUTK personal test row):
+----------------------------------------
+Input: units = 16 kWh
+Lifeline units = 15, Lifeline charge = 15 * 250 = 3750 UGX
+Standard units = 16 - 15 = 1, Standard charge = 1 * 750 = 750 UGX
+Total bill = 3750 + 750 = 4500 UGX
+Lifeline saving = 15 * 500 = 7500 UGX
+Warning = None (16 is not over 100)
+
+========================================
+2. RULES LIST (CASE 15, VERSION C)
+========================================
+1. All money is in whole Uganda shillings (UGX), stored as int (no cents).
+2. Valid input: units used (kWh) must be a whole number from 0 to 2,000.
+3. First 15 units (lifeline block) are charged at 250 UGX per unit.
+4. Every unit above 15 (standard block) is charged at 750 UGX per unit.
+5. Impossible input (units below 0 or above 2,000) must be rejected with a
+   helpful message naming "Units used" and stating the valid range
+   0 to 2,000 kWh. No slip is printed.
+6. Extension 1 (Lifeline saving):
+   Lifeline saving = Lifeline units * (750 - 250) = Lifeline units * 500 UGX.
+7. Extension 2 (High usage warning):
+   If units > 100, show a warning message that usage is over 100 units.
+   Exactly 100 units does not trigger the warning.
+8. Boundary rules:
+   - 0 and 15 are inside the lifeline block.
+   - 16 is the first standard unit.
+   - 2,000 is the maximum valid input.
