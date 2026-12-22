@@ -1,0 +1,7 @@
+Name: Nakiryowa Bushira
+Role: Group Leader and repository manager
+Commits IDs:
+.68c4ba9 -Initial commit
+.84ca399 -setup folders and starter file
+ What I did: I set up the project folders and starter file and also coordinated the group work. I also assigned each member with his or her role throughout the coursework.
+I also produced README.txt ,Final ZIP and CW1-final tag.
