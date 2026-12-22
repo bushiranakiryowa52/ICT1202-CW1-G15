@@ -1,0 +1,11 @@
+Name: MULUGI ISMAIL (mulk577)
+Reg. number: VU-BSF-2607-4384-DAY
+Role: Problem Analyst - IPO + Design Decisions
+
+What I produced:
+- The Input-Process-Output (IPO) breakdown, real-world process description, and rules list for Case 15, Version C (Electricity Bill Calculator - Lifeline block)
+- The five decisions in DESIGN_DECISIONS.txt explaining int storage, named constants, if/else block splitting, scanf input validation, and our two extensions
+
+My main commits (short commit IDs):
+e0c9375 Add IPO breakdown and rules list for Case 15 Version C by mulk
+a4b2707 Add five design decisions for Case 15 Version C by mulk
