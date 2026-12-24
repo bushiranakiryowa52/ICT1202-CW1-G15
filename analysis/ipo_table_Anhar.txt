@@ -1,0 +1,37 @@
+GROUP 15 - CASE 15 - VERSION C
+Course: ICT 1202 - Programming
+Problem Analysis: IPO Table and Rules
+Prepared by: ANHAR HAMZA
+Reg: VU-BIT-2607-5355-DAY
+
+1- IPO TABLE:-
+
+INPUT                              PROCESS                              OUTPUT
+---------------------  -----------------------------------  ------------------------------
+Units used (kWh)       Check units are between 0 and 2000   Valid or error message
+Units used             Find the first 15 units              Lifeline units
+Lifeline units         Multiply by 250                      Lifeline charge
+Units used             Calculate units above 15             Standard units
+Standard units         Multiply by 750                      Standard charge
+Both charges           Add both charges                     Total bill
+Lifeline units         Multiply by (750 - 250)              Lifeline saving
+Units used             Check if units are above 1000        High usage warning or no warning
+
+2- BAND RULES:-
+
+Lifeline: first 15 units, 250 per unit
+Standard: above 15 units, 750 per unit
+
+Rules:-
+- If units are 15 or less, all are 250.
+- If units are more than 15, the first 15 are 250, and the rest are 750.
+- Total bill = lifeline charge + standard charge.
+- Saving = lifeline units * 500. Max is 7500.
+- If units are more than 1000, show a warning: high usage over 1000 units.
+
+3- CATEGORY RULES:-
+
+1. Version C has no category.
+2. There are no customer codes.
+3. Bill depends only on units used.
+4. We do not ask for customer type in this version.
