@@ -15,7 +15,9 @@ What I produced:
 7. Compiled and tested the program using valid and invalid inputs, including boundary values.
 8. Committed and pushed my C source file to the Group 15 GitHub repository.
 
-Git Commit ID: bc5237a
+Main Commit IDs:
+bc5237a - Electricity billing C program
+1116af1 - Personal test row 3 evidence
 
 Repository: ICT1202-CW1-G15
 
