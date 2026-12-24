@@ -1,0 +1,22 @@
+
+Name: Gideon Mukisa (gideon-mukisa)
+Registration Number: VU-BBC-2607-2223-DAY
+Case: 15 – Version C (Power, Water and Solar Bills)
+Assigned Role: Coder
+
+What I produced:
+
+1. Developed the C electricity billing calculator in src/cw1_g15.c.
+2. Declared named constants for the lifeline limit, electricity rates, minimum and maximum units, and high-usage warning limit.
+3. Implemented input validation to reject invalid entries and units outside the permitted range of 0–2,000.
+4. Implemented the lifeline and standard electricity billing calculations.
+5. Calculated the total bill and lifeline savings.
+6. Implemented the high-usage warning for consumption above 100 units.
+7. Compiled and tested the program using valid and invalid inputs, including boundary values.
+8. Committed and pushed my C source file to the Group 15 GitHub repository.
+
+Git Commit ID: bc5237a
+
+Repository: ICT1202-CW1-G15
+
+File Contributed: src/cw1_g15.c
