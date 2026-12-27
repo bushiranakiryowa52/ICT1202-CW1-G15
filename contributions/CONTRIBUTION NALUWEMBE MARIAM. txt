@@ -1,0 +1,10 @@
+Name: Naluwembe Mariam
+Role: Tester
+Commit IDs:
+- 8e0a3a1 - added my test screenshots
+- 2fcc861 - added rows 3 (15 units) and 4 (16 units)
+- 4eaed92 - added my registration test (8 units)
+What I did: I tested the program in OnlineGDB
+with 0, 1, 15, 16 and 8 units, checked that the
+bills were correct and uploaded the screenshots
+to the tests folder.
