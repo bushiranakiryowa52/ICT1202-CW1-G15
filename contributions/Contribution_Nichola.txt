@@ -1,0 +1,8 @@
+Name: Ayatuhaire Nicola
+Role: Pseudocode
+Commit IDs:
+- b3d7ec0 - added the psudocode
+-f6bb2e0 - added my test screenshot
+
+What i did 
+- i wrote the Pseudocode and did some personal tests on the cw1_g15.c file
