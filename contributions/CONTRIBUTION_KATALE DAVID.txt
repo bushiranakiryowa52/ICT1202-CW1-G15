@@ -6,3 +6,4 @@ What I produced.
 	- Documenting the roles of the different members.
 	-Documenting the group work 
 My main commits
+* Putting every part of work into documentation.
