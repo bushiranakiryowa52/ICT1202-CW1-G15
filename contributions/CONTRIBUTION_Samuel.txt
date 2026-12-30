@@ -1,4 +1,10 @@
 Name: Noble Samuel
-Reg No. VU-BBC-2607-3139-DAY
-What I did:
--I wrote my own contribution
+Reg. number: VU-BBC-2607-3139-DAY
+Role: contributions
+What I produced:
+- My contribution statement
+- Test screenshots for rows 1 to 8 and row9_Samuel.png
+- Checked that every member has a file in the contributions folder
+My main commits:
+6db2975 Add Samuel's contribution file
+6db2975 Add test screenshots
