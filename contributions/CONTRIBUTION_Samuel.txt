@@ -7,4 +7,4 @@ What I produced:
 - Checked that every member has a file in the contributions folder
 My main commits:
 6db2975 Add Samuel's contribution file
-6db2975 Add test screenshots
+2335823 Add test screenshots
