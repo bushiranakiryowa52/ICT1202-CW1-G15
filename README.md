@@ -1,7 +1,7 @@
 # ICT1202-CW-G15 -Electricity Bill Calculator
 Repository: https://github.com/bushiranakiryowa52/ICT1202-CW1-G15
 Final tag: cw1-final
-Commit ID: (we will add after final commit)
+Commit ID: 5d2c3c873de062f2ca7e0e60a9c7838e89737060
 
 Group 15 - ICT1202 Coursework 1
 Case: Power, Water and Solar Bills - Electricity Bill Calculator
