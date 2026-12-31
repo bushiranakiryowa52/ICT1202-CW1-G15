@@ -1,0 +1,45 @@
+START
+    SET LIFELINE_LIMIT = 15
+    SET LIFELINE_RATE = 250
+    SET STANDARD_RATE = 750
+    SET MIN_UNITS = 0
+    SET MAX_UNITS = 2000
+    SET WARNING_LIMIT = 100
+
+    OUTPUT "Electricity Bill Calculator"
+    OUTPUT "Client: Landlord (Tenant Billing)"
+    OUTPUT "Enter Units used (kWh):"
+
+    INPUT units_used
+    IF units_used < MIN_UNITS OR units_used > MAX_UNITS THEN
+        OUTPUT "Rejected: Units used must be a whole number from 0 to 2,000 kWh."
+    ELSE IF units_used <= LIFELINE_LIMIT THEN
+        SET lifeline_units = units_used
+        SET standard_units = 0
+        CALCULATE lifeline_charge = lifeline_units * LIFELINE_RATE
+        CALCULATE total_bill = lifeline_charge
+        CALCULATE lifeline_saving = lifeline_units * (STANDARD_RATE - LIFELINE_RATE)
+        OUTPUT "Lifeline units:", lifeline_units
+        OUTPUT "Lifeline charge:", lifeline_charge
+        OUTPUT "Standard units:", standard_units
+        OUTPUT "Standard charge:", standard_charge
+        OUTPUT "Total bill:", total_bill
+        OUTPUT "Lifeline saving:", lifeline_saving
+    ELSE
+        SET lifeline_units = LIFELINE_LIMIT
+        SET standard_units = units_used - LIFELINE_LIMIT
+        CALCULATE lifeline_charge = lifeline_units * LIFELINE_RATE
+        CALCULATE standard_charge = standard_units * STANDARD_RATE
+        CALCULATE total_bill = lifeline_charge + standard_charge
+        CALCULATE lifeline_saving = lifeline_units * (STANDARD_RATE - LIFELINE_RATE)
+        OUTPUT "Lifeline units:", lifeline_units
+        OUTPUT "Lifeline charge:", lifeline_charge
+        OUTPUT "Standard units:", standard_units
+        OUTPUT "Standard charge:", standard_charge
+        OUTPUT "Total bill:", total_bill
+        OUTPUT "Lifeline saving:", lifeline_saving
+        IF units_used > WARNING_LIMIT THEN
+            OUTPUT "Warning: High usage over 100 units"
+        END IF
+    END IF
+END
